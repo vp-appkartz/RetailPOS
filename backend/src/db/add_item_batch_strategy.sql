@@ -1,0 +1,1 @@
+ALTER TABLE items ADD COLUMN batch_strategy ENUM('FEFO', 'FIFO', 'MANUAL') DEFAULT 'MANUAL';

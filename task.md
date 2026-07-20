@@ -1,0 +1,31 @@
+# Tasks — Listings Cleanups & Legacy DB Purge
+
+- `[x]` Database legacy tables cleanup
+  - `[x]` Drop legacy singular uppercase tables (`Customer`, `Invoice`, `InvoiceItem`, `Item`, `Organization`, `Payment`, `Quote`, `QuoteItem`, `User`)
+  - `[x]` Verify that active plural tables remain fully operational
+- `[x]` Update Supplier Page (`vendors/page.tsx`)
+  - `[x]` Remove the drag indicator handle column from listing
+  - `[x]` Remove "Opening Balance" and "Opening Balance Date" columns from listing
+  - `[x]` Add the beautiful Horizontal Filter Bar above the table
+  - `[x]` Adjust `colSpan` to 7 for all table placeholders (loading, empty, error states)
+  - `[x]` Add Opening Balance and Opening Balance Date under the "OTHER DETAILS" accordion in the detail drawer panel
+- `[x]` Update Customer Page (`customers/page.tsx`)
+  - `[x]` Add Opening Balance and Opening Balance Date under the "OTHER DETAILS" accordion in the detail drawer panel
+- `[x]` Implement backend routes and logic for vendor quotes in `purchase_workflow.ts`
+  - `[x]` Add GET `/api/purchases/vendor-quotes/next-number`
+  - `[x]` Modify `GET /api/purchases/vendor-quotes` to include calculated totals
+  - `[x]` Add GET `/api/purchases/vendor-quotes/:id` details route
+  - `[x]` Modify `POST /api/purchases/vendor-quotes` to support optional auto-generation
+  - `[x]` Add PUT `/api/purchases/vendor-quotes/:id` update route
+- `[x]` Update `items.ts` recent-transactions endpoint to query purchase invoices when relevant
+- `[x]` Add `'vendor'` support to `SearchableSelect.tsx` component
+- `[x]` Add `hideDiscount` column support to `LineItemsTable.tsx` component
+- `[x]` Add `Quotes` link under Purchases menu in `SideNavBar.tsx`
+- `[x]` Create Purchase Quotes frontend pages
+  - `[x]` Create list/index page (`purchases/quotes/page.tsx`)
+  - `[x]` Create new creation page (`purchases/quotes/new/page.tsx`)
+  - `[x]` Create edit page (`purchases/quotes/[id]/page.tsx`)
+  - `[x]` Create split-screen preview page (`purchases/quotes/preview/page.tsx`)
+- `[x]` Compile and verify frontend and backend build success
+- `[/]` Perform manual/visual verification of quotes flow in browser
+  - `[x]` Restart active servers fresh using `./start.sh`

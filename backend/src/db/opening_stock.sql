@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS opening_stock_batches (
+    id VARCHAR(36) PRIMARY KEY,
+    organization_id VARCHAR(36) NOT NULL,
+    batch_number VARCHAR(100) NOT NULL,
+    status VARCHAR(20) DEFAULT 'Posted',
+    total_items INT DEFAULT 0,
+    total_value DECIMAL(15,2) DEFAULT 0,
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS opening_stock_items (
+    id VARCHAR(36) PRIMARY KEY,
+    batch_id VARCHAR(36) NOT NULL,
+    item_id VARCHAR(36) NOT NULL,
+    warehouse_id VARCHAR(36),
+    location_id VARCHAR(100),
+    quantity DECIMAL(15,2) DEFAULT 0,
+    rate DECIMAL(15,2) DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (batch_id) REFERENCES opening_stock_batches(id) ON DELETE CASCADE,
+    FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
+);
